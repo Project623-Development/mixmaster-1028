@@ -1,0 +1,3 @@
+# MIXMASTER 1028 Cloud Beta v0.1.6
+
+Standalone beta. Root release and v0.1.5 beta remain unchanged. Supabase Auth email/password account must be created and auto-confirmed by the administrator. No service keys in client. Rows and private photos restricted to signed-in owner. On-device OCR, JPEG compression, cloud draft and review/save. Existing text recipes may be copied by explicit import from the same browser; original entries and earlier photos remain untouched. Online connection required for cloud writes. Offline sync is not implemented. Physical iPhone test and authenticated end-to-end test pending account activation. Supabase database backups do not constitute an independent backup of Storage objects.
