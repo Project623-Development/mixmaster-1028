@@ -90,7 +90,7 @@ async function deleteCloudRecipe(row){if(scanBusy||!cloudUser||!confirm('Delete 
  if(row.photo_path){const {error}=await cloud.storage.from(cloudBucket).remove([row.photo_path]);if(error)throw error;ensureEpoch(epoch)}
  const {error}=await cloud.from(cloudTable).delete().eq('id',row.id).eq('user_id',cloudUser.id);if(error)throw error;ensureEpoch(epoch);cloudRows=cloudRows.filter(r=>r.id!==row.id);refreshHouse();if(tab==='house'){housePanel();cloudStatus('Recipe deleted.')}}
  catch(e){cloudStatus('Could not finish deleting: '+errorMsg(e),true)}finally{scanBusy=false}}
-async function runCloudScan(row){const epoch=cloudEpoch,generation=scanGeneration;scanBusy=true;
+async function runCloudScan(row){row={...row,verified:false};const epoch=cloudEpoch,generation=scanGeneration;scanBusy=true;
  const controls=[...document.querySelectorAll('#scan-camera,#scan-upload,#scan-retry,#recipe button,#cloud-signout')];controls.forEach(b=>b.disabled=true);let notes=[],photoOK=!!row.photo_path,recipeOK=false;
  const visible=()=>epoch===cloudEpoch&&generation===scanGeneration&&tab==='house';
  try{
@@ -139,7 +139,7 @@ async function acceptSession(session){const next=session?.user||null;if(cloudRea
  if(epoch===cloudEpoch&&(tab==='flash'||tab==='library'||tab==='shift'))render();
 }
 async function initCloud(){try{
- if(!window.supabase)throw new Error('Supabase connection could not load. Check your internet connection.');
+ if(!window.supabase?.createClient)throw new Error('Supabase connection could not load. Check your internet connection.');
  cloud=window.supabase.createClient(cloudUrl,cloudKey,{auth:{storageKey:'mixmaster-cloud-v016-auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
  cloud.auth.onAuthStateChange((_event,session)=>setTimeout(()=>acceptSession(session),0));
  const {data,error}=await cloud.auth.getSession();if(error)throw error;await acceptSession(data.session);
