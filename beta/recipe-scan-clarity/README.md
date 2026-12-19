@@ -1,0 +1,3 @@
+# Smart Recipe Scan clarity beta v0.1.8
+
+Same private Supabase library and auth as v0.1.7. Adaptive local contrast preprocessing, explicit OCR page mode, quality-based second pass and unlabeled recipe classification. Ambiguous fractional measurements are flagged rather than guessed. Verified save blocks unresolved amount placeholders. Retains original earlier beta releases. User-supplied regression photo tested locally and intentionally omitted from public source. Actual physical iPhone retest pending.
