@@ -1,0 +1,3 @@
+# MIXMASTER 1028 v0.1.7 beta
+
+Separate beta preserving prior releases. Uses the existing authenticated Supabase cloud recipe library unchanged. Verified house recipes appear in the personal Added Drinks section, with case-insensitive A–Z/Z–A sorting; classic recipes are separate. The owner can personalize the section label on their browser. Signed-out users see no private recipes. Drafts still require review. Existing data is not migrated or duplicated.
